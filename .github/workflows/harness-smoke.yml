@@ -34,7 +34,7 @@ jobs:
             native: "no"
           # Month changes are tested on Renovate PRs; patches float within it.
           - core: native
-            image: &native-image ghcr.io/home-assistant/home-assistant:2026.11 # renovate: native-home-assistant
+            image: &native-image ghcr.io/home-assistant/home-assistant:2026.12 # renovate: native-home-assistant
             configuration: configuration-native.yaml
             native: "yes"
     steps:
