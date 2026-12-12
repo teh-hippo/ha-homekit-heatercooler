@@ -22,7 +22,7 @@ dev = [
 # Each test plugin pulls in Home Assistant, so these groups pin one core
 # generation at a time. They are mutually exclusive by construction.
 test-legacy = ["pytest-homeassistant-custom-component==0.13.348"]
-test-native = ["pytest-homeassistant==2026.11.3"]
+test-native = ["pytest-homeassistant==2026.12.1"]
 
 [tool.mypy]
 python_version = "3.14"
