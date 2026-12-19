@@ -70,7 +70,7 @@ jobs:
             native: "no"
           - core: native
             group: test-native
-            version: "2026.11.3"
+            version: "2026.12.2"
             native: "yes"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
