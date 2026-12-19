@@ -16,10 +16,27 @@
           "fan_lane": "Which fan modes the three-position HomeKit fan slider drives. Applies on every Home Assistant release.",
           "fan_entities": "Map a climate entity to a fan entity, e.g. climate.living to fan.living. The fan entity's own percentage drives RotationSpeed instead of the climate entity's fan modes, ignoring Fan slider mode for that entity."
         }
+      },
+      "reconfigure": {
+        "title": "Reconfigure HomeKit HeaterCooler Bridge",
+        "description": "Choose how each climate entity is represented in Apple Home. Included entities are exposed as a HeaterCooler tile; every other climate keeps Home Assistant's default Thermostat. Included entities use this integration's accessory on every Home Assistant release, including those with a HeaterCooler of their own.",
+        "data": {
+          "include_entities": "Include entities",
+          "exclude_entities": "Exclude entities",
+          "fan_lane": "Fan slider mode",
+          "fan_entities": "Fan entity overrides"
+        },
+        "data_description": {
+          "include_entities": "Represented as a HeaterCooler in Apple Home.",
+          "exclude_entities": "Kept on the default Thermostat, even if included above.",
+          "fan_lane": "Which fan modes the three-position HomeKit fan slider drives. Applies on every Home Assistant release.",
+          "fan_entities": "Map a climate entity to a fan entity, e.g. climate.living to fan.living. The fan entity's own percentage drives RotationSpeed instead of the climate entity's fan modes, ignoring Fan slider mode for that entity."
+        }
       }
     },
     "abort": {
-      "already_configured": "HomeKit HeaterCooler Bridge is already configured."
+      "already_configured": "HomeKit HeaterCooler Bridge is already configured.",
+      "reconfigure_successful": "HomeKit HeaterCooler Bridge was reconfigured."
     }
   },
   "options": {
@@ -48,6 +65,19 @@
         "auto": "Auto - Low/Auto, Mid/Auto, High/Auto",
         "manual": "Manual - Low, Mid, High"
       }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "patched_entities": {
+        "name": "Patched entities"
+      }
+    }
+  },
+  "issues": {
+    "missing_entities": {
+      "title": "Selected entities are not available as climates",
+      "description": "HomeKit HeaterCooler Bridge is set to use these entities, but Home Assistant has no climate entity for them, so they keep their default accessory: {entities}. Check the entity IDs in the integration's options, or remove entities you no longer have."
     }
   }
 }

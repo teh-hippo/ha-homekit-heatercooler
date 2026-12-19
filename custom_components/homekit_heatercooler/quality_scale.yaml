@@ -1,0 +1,140 @@
+rules:
+  action-setup:
+    status: exempt
+    comment: >-
+      The integration registers no actions.
+  appropriate-polling:
+    status: done
+    comment: >-
+      Nothing is polled; the sensor is pushed from a dispatcher signal.
+  brands:
+    status: done
+    comment: >-
+      Brand images ship in the integration's brand folder.
+  common-modules: done
+  config-flow-test-coverage: done
+  config-flow: done
+  dependency-transparency:
+    status: done
+    comment: >-
+      There are no runtime requirements.
+  docs-actions:
+    status: exempt
+    comment: >-
+      The integration registers no actions.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  entity-event-setup:
+    status: done
+    comment: >-
+      The sensor subscribes in async_added_to_hass and unsubscribes on removal.
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data:
+    status: exempt
+    comment: >-
+      The routing state is shared by YAML configuration and every config entry, because it patches one process-wide HomeKit function, so it lives in hass.data rather than on a single entry.
+  test-before-configure:
+    status: exempt
+    comment: >-
+      There is no device or service to connect to.
+  test-before-setup:
+    status: exempt
+    comment: >-
+      There is no device or service to connect to.
+  unique-config-entry:
+    status: done
+    comment: >-
+      single_config_entry is set in the manifest.
+  action-exceptions:
+    status: exempt
+    comment: >-
+      The integration registers no actions. Failed climate service calls from HomeKit are logged and the accessory is re-synced.
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable:
+    status: exempt
+    comment: >-
+      The diagnostic sensor reads local state and is always available.
+  integration-owner:
+    status: done
+    comment: >-
+      codeowners is set in the manifest.
+  log-when-unavailable:
+    status: exempt
+    comment: >-
+      There is no device or service that can become unavailable.
+  parallel-updates:
+    status: done
+    comment: >-
+      PARALLEL_UPDATES is 0 on the push-updated sensor.
+  reauthentication-flow:
+    status: exempt
+    comment: >-
+      There is no authentication.
+  test-coverage:
+    status: done
+    comment: >-
+      CI requires 95% coverage.
+  devices: done
+  diagnostics: done
+  discovery-update-info:
+    status: exempt
+    comment: >-
+      There is no discovery.
+  discovery:
+    status: exempt
+    comment: >-
+      There is no device to discover.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices:
+    status: done
+    comment: >-
+      Any climate entity works; the README lists what each kind gets.
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices:
+    status: exempt
+    comment: >-
+      The integration has a single device.
+  entity-category: done
+  entity-device-class:
+    status: exempt
+    comment: >-
+      The sensor is a count of entities, which has no device class.
+  entity-disabled-by-default:
+    status: exempt
+    comment: >-
+      The only entity is the diagnostic sensor that the documentation tells users to check, so it stays enabled.
+  entity-translations: done
+  exception-translations:
+    status: exempt
+    comment: >-
+      The integration raises no user-facing exceptions.
+  icon-translations: done
+  reconfiguration-flow: done
+  repair-issues:
+    status: done
+    comment: >-
+      A repair is raised for selected entities that are not climates.
+  stale-devices:
+    status: exempt
+    comment: >-
+      The integration has a single device.
+  async-dependency:
+    status: exempt
+    comment: >-
+      There are no runtime dependencies.
+  inject-websession:
+    status: exempt
+    comment: >-
+      The integration makes no web requests.
+  strict-typing:
+    status: done
+    comment: >-
+      mypy runs in strict mode in CI, on both Home Assistant generations.

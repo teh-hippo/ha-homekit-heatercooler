@@ -14,6 +14,9 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import DATA_PATCH_STATUS, DOMAIN, SIGNAL_PATCH_STATUS_UPDATED
 
+# The sensor is push-updated from a dispatcher signal and never polls.
+PARALLEL_UPDATES = 0
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -28,9 +31,8 @@ class HomeKitHeaterCoolerPatchedEntitiesSensor(SensorEntity):
     """Show how many selected entities are currently patched."""
 
     _attr_has_entity_name = True
-    _attr_name = "Patched entities"
+    _attr_translation_key = "patched_entities"
     _attr_entity_category = EntityCategory.DIAGNOSTIC
-    _attr_icon = "mdi:air-conditioner"
 
     def __init__(self, entry: ConfigEntry) -> None:
         """Initialize the diagnostic sensor."""

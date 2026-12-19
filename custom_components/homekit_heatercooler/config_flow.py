@@ -55,8 +55,12 @@ def _build_schema(
     exclude_entities: list[str],
     fan_lane: str,
     fan_entities: dict[str, str],
-) -> vol.Schema:
-    """Build the form schema for include/exclude entities, fan lane, and fan map."""
+) -> Any:
+    """Build the form schema for include/exclude entities, fan lane, and fan map.
+
+    Typed as ``Any`` on purpose: Home Assistant 2026.12 moved flow schemas from
+    voluptuous to probatio, and this one annotation has to satisfy both cores.
+    """
     climate_selector = selector.EntitySelector(
         selector.EntitySelectorConfig(
             domain="climate",
@@ -108,6 +112,29 @@ class HomeKitHeaterCoolerConfigFlow(ConfigFlow, domain=DOMAIN):
                 exclude_entities=[],
                 fan_lane=DEFAULT_FAN_LANE,
                 fan_entities={},
+            ),
+        )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> Any:
+        """Change the selection of an existing entry."""
+        entry = self._get_reconfigure_entry()
+        if user_input is not None:
+            return self.async_update_reload_and_abort(
+                entry,
+                data=_normalize_input(user_input),
+                options={},
+            )
+
+        source = entry.options or entry.data
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=_build_schema(
+                _list_of_strings(source.get(CONF_INCLUDE_ENTITIES)),
+                _list_of_strings(source.get(CONF_EXCLUDE_ENTITIES)),
+                source.get(CONF_FAN_LANE, DEFAULT_FAN_LANE),
+                normalize_fan_entity_map(source.get(CONF_FAN_ENTITIES)),
             ),
         )
 

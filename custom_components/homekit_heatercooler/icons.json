@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "sensor": {
+      "patched_entities": {
+        "default": "mdi:air-conditioner"
+      }
+    }
+  }
+}

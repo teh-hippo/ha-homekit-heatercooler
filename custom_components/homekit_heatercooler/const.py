@@ -11,6 +11,7 @@ DATA_YAML_INCLUDE_ENTITIES = "yaml_include_entities"
 DATA_YAML_EXCLUDE_ENTITIES = "yaml_exclude_entities"
 DATA_YAML_FAN_LANE = "yaml_fan_lane"
 DATA_YAML_FAN_ENTITIES = "yaml_fan_entities"
+ISSUE_MISSING_ENTITIES = "missing_entities"
 SIGNAL_PATCH_STATUS_UPDATED = f"{DOMAIN}_patch_status_updated"
 
 CONF_FAN_LANE = "fan_lane"
