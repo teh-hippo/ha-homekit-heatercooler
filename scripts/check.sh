@@ -31,10 +31,21 @@ print("yes" if spec else "no")
     fi
 }
 
+# The native leg's Home Assistant version is the pytest-homeassistant pin in
+# pyproject.toml, so a bump of that one line needs no edit here.
+native_pin() {
+    python3 -c '
+import tomllib
+
+groups = tomllib.load(open("pyproject.toml", "rb"))["dependency-groups"]
+print(next(r for r in groups["test-native"] if r.startswith("pytest-homeassistant==")).split("==")[1])
+'
+}
+
 run_tests() {
     uv run --no-sync coverage run -m pytest tests/
     uv run --no-sync coverage report \
-        --include="custom_components/homekit_heatercooler/*" --fail-under=70
+        --include="custom_components/homekit_heatercooler/*" --fail-under=95
 }
 
 echo "=== Lint ==="
@@ -45,13 +56,18 @@ uv run --no-sync ruff format --check .
 echo "=== Mypy ==="
 uv run --no-sync mypy custom_components/homekit_heatercooler
 
+echo "=== Mypy (native core) ==="
+sync_core native
+uv run --no-sync mypy custom_components/homekit_heatercooler
+
 echo "=== Test (legacy core) ==="
+sync_core legacy
 assert_core 2026.7.4 no
 run_tests
 
 echo "=== Test (native core) ==="
 sync_core native
-assert_core 2026.11.3 yes
+assert_core "$(native_pin)" yes
 run_tests
 
 echo "=== Smoke ==="

@@ -12,6 +12,11 @@
   ],
   "packageRules": [
     {
+      "description": "Move the native Home Assistant test plugin and smoke image together, so the project always tracks the latest release",
+      "matchPackageNames": ["pytest-homeassistant", "ghcr.io/home-assistant/home-assistant"],
+      "groupName": "native Home Assistant"
+    },
+    {
       "description": "Allow native month tags without release timestamps; test the image in CI",
       "matchManagers": ["custom.regex"],
       "matchDatasources": ["docker"],

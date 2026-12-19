@@ -57,6 +57,18 @@ jobs:
       - run: uv sync --locked
       - run: uv run --no-sync mypy custom_components/homekit_heatercooler
 
+  mypy-native:
+    name: Mypy (native)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.14"
+          cache-suffix: test-native
+      - run: uv sync --locked --no-default-groups --group dev --group test-native
+      - run: uv run --no-sync mypy custom_components/homekit_heatercooler
+
   test:
     name: Test (${{ matrix.core }})
     runs-on: ubuntu-latest
@@ -70,7 +82,9 @@ jobs:
             native: "no"
           - core: native
             group: test-native
-            version: "2026.12.2"
+            # Read from the pytest-homeassistant pin in pyproject.toml, so a
+            # Renovate bump of that one line is the whole change.
+            version: pin
             native: "yes"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -89,6 +103,14 @@ jobs:
           EXPECT_VERSION: ${{ matrix.version }}
         run: |
           set -euo pipefail
+          if [ "$EXPECT_VERSION" = "pin" ]; then
+            EXPECT_VERSION="$(python3 -c '
+          import tomllib
+
+          groups = tomllib.load(open("pyproject.toml", "rb"))["dependency-groups"]
+          print(next(r for r in groups["test-native"] if r.startswith("pytest-homeassistant==")).split("==")[1])
+          ')"
+          fi
           version="$(uv run --no-sync python -c 'from homeassistant.const import __version__ as v; print(v)')"
           native="$(uv run --no-sync python -c '
           import importlib.util
@@ -110,7 +132,7 @@ jobs:
             exit 1
           fi
       - run: uv run --no-sync coverage run -m pytest tests/ -v --tb=short
-      - run: uv run --no-sync coverage report --include="custom_components/homekit_heatercooler/*" --fail-under=70
+      - run: uv run --no-sync coverage report --include="custom_components/homekit_heatercooler/*" --fail-under=95
 
   smoke:
     name: Smoke
@@ -122,3 +144,10 @@ jobs:
           python-version: "3.14"
       - run: uv sync --locked
       - run: uv run --no-sync python -m compileall custom_components
+
+  # The real-container proof that the HomeKit patch still routes and writes.
+  # Part of Validate on purpose: the Release workflow only runs after Validate
+  # passes, so nothing ships without it.
+  container-smoke:
+    name: Container smoke
+    uses: ./.github/workflows/harness-smoke.yml

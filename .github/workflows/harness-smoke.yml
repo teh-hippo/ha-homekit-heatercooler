@@ -1,18 +1,12 @@
 name: HAP harness smoke
 
 on:
-  push:
-    branches: [master]
-    paths: &smoke-paths
-      - "custom_components/**"
-      - "tests/harness/**"
-      - ".github/workflows/harness-smoke.yml"
-  pull_request:
-    branches: [master]
-    paths: *smoke-paths
+  # Called from Validate on every pull request and push to master.
+  workflow_call:
   schedule:
-    # Check patch releases within the pinned native month.
-    - cron: "0 17 * * 0"
+    # Daily: catches new patch releases of the pinned native month, and runs
+    # the canary against Home Assistant's beta and dev images.
+    - cron: "0 17 * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,12 +26,14 @@ jobs:
             image: ghcr.io/home-assistant/home-assistant:2026.7.4
             configuration: configuration.yaml
             native: "no"
+            smoke_core: legacy
           # Month changes are tested on Renovate PRs; patches float within it.
           - core: native
             image: &native-image ghcr.io/home-assistant/home-assistant:2026.12 # renovate: native-home-assistant
             configuration: configuration-native.yaml
             native: "yes"
-    steps:
+            smoke_core: native
+    steps: &smoke-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -98,7 +94,7 @@ jobs:
           CONFIG: ${{ runner.temp }}/heatercooler-harness
           HARNESS_HOMEKIT_DIR: ${{ github.workspace }}/harness/homekit
           HA_URL: http://127.0.0.1:18127
-          CORE: ${{ matrix.core }}
+          CORE: ${{ matrix.smoke_core }}
         run: |
           set -euo pipefail
           for _ in $(seq 1 60); do
@@ -162,6 +158,30 @@ jobs:
       - name: Remove disposable bridge
         if: always()
         run: docker rm -f heatercooler-harness || true
+
+  # The monkey patch wraps a HomeKit function Home Assistant is free to change.
+  # This is the early warning: the same smoke against what ships next. A red
+  # run here means the next Home Assistant release would break routing.
+  canary:
+    name: Canary ${{ matrix.core }}
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - core: beta
+            image: ghcr.io/home-assistant/home-assistant:beta
+            configuration: configuration-native.yaml
+            native: "yes"
+            smoke_core: native
+          - core: dev
+            image: ghcr.io/home-assistant/home-assistant:dev
+            configuration: configuration-native.yaml
+            native: "yes"
+            smoke_core: native
+    steps: *smoke-steps
 
   upgrade:
     name: Already-paired upgrade (${{ matrix.scenario }} on ${{ matrix.label }})
