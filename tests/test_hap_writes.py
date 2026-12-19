@@ -35,10 +35,10 @@ async def _accessory(hass: HomeAssistant, driver: HomeDriver) -> HeaterCooler:
     return accessory
 
 
-def _write(
+async def _write(
     driver: HomeDriver, accessory: HeaterCooler, char: object, value: object
 ) -> None:
-    driver.set_characteristics(
+    await driver.async_set_characteristics(
         {
             HAP_REPR_CHARS: [
                 {
@@ -59,7 +59,7 @@ async def test_active_write_reaches_climate_service(
     accessory = await _accessory(hass, hk_driver)
     calls = async_mock_service(hass, CLIMATE_DOMAIN, SERVICE_SET_HVAC_MODE)
 
-    _write(hk_driver, accessory, accessory.char_active, 1.5)
+    await _write(hk_driver, accessory, accessory.char_active, 1.5)
     await hass.async_block_till_done()
 
     assert calls[-1].data[ATTR_HVAC_MODE] == HVACMode.COOL
@@ -76,7 +76,7 @@ async def test_target_write_reaches_climate_service(
     accessory = await _accessory(hass, hk_driver)
     calls = async_mock_service(hass, CLIMATE_DOMAIN, SERVICE_SET_HVAC_MODE)
 
-    _write(hk_driver, accessory, accessory.char_target_state, 1)
+    await _write(hk_driver, accessory, accessory.char_target_state, 1)
     await hass.async_block_till_done()
 
     assert calls[-1].data[ATTR_HVAC_MODE] == HVACMode.HEAT
@@ -93,7 +93,7 @@ async def test_raw_temperature_write_is_clamped_via_hap(
     accessory = await _accessory(hass, hk_driver)
     calls = async_mock_service(hass, CLIMATE_DOMAIN, SERVICE_SET_TEMPERATURE)
 
-    _write(
+    await _write(
         hk_driver,
         accessory,
         accessory.char_cool,
@@ -127,8 +127,8 @@ async def test_fan_and_swing_writes_reach_climate_services(
     assert accessory.char_speed is not None
     assert accessory.char_swing is not None
 
-    _write(hk_driver, accessory, accessory.char_speed, 100)
-    _write(hk_driver, accessory, accessory.char_swing, 1)
+    await _write(hk_driver, accessory, accessory.char_speed, 100)
+    await _write(hk_driver, accessory, accessory.char_swing, 1)
     await hass.async_block_till_done()
 
     assert fan_calls[-1].data[ATTR_FAN_MODE] == "High"
