@@ -1,6 +1,88 @@
 # CHANGELOG
 
 
+## v1.9.0 (2026-12-19)
+
+### Chores
+
+- Align native Home Assistant pin with 2026.12.2
+  ([`c6bddc7`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/c6bddc73f90dc2ac2dcc66edf8d11551817a0efe))
+
+- **deps**: Lock file maintenance
+  ([`8cea6fe`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/8cea6feb8fe9334ffbd8bcefb31dd1b6b7831d35))
+
+- **deps**: Lock file maintenance
+  ([`bbbc445`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/bbbc44536f073c1eaf34493bf2e8b13a2767080d))
+
+- **deps**: Lock file maintenance
+  ([`5d6b7f3`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/5d6b7f39079c565bbec2c347ea31fbe34d1c3c31))
+
+- **deps**: Lock file maintenance
+  ([`7ae90f6`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/7ae90f60422e15b78103f6b62d080c2c4923a722))
+
+- **deps**: Lock file maintenance
+  ([`8c73f13`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/8c73f13563dc28ac2279b8a403b886e45bc82738))
+
+- **deps**: Lock file maintenance
+  ([`321c9e7`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/321c9e71a09e039943523718be8077337f2e2c1a))
+
+- **deps**: Lock file maintenance
+  ([`943094e`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/943094ee68ce7aac884b235b208bf2227ef46519))
+
+- **deps**: Lock file maintenance
+  ([`33580ca`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/33580ca5180953fe203b833c9b00c6053d59564f))
+
+- **deps**: Lock file maintenance
+  ([`df08a71`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/df08a71c878c5f0d1e50c48e525d6218d3745aed))
+
+- **deps**: Lock file maintenance
+  ([`3456f49`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/3456f49016843366a38a6b93195626ed23a2fb2d))
+
+- **deps**: Lock file maintenance
+  ([`b59327c`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/b59327c876e9f2f66397279d837aa3166de2f2ae))
+
+- **deps**: Update astral-sh/setup-uv action to v10.4.1
+  ([`c79e03c`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/c79e03cde83edc07ee98346baeba1d24fe87be9c))
+
+- **deps**: Update astral-sh/setup-uv action to v10.4.2
+  ([`0a91ff1`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/0a91ff1983fac234b2222582079369e187968997))
+
+- **deps**: Update dependency hap-python to v6
+  ([`388d675`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/388d6756b881c7d336d2a02cf6dd89df3607dade))
+
+- **deps**: Update dependency pytest-homeassistant to v2026.12.2
+  ([`1671272`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/16712722f822f3ac540ce69db6792a523b71b941))
+
+- **deps**: Update ghcr.io/home-assistant/home-assistant docker tag to v2026.12
+  ([`ec1ab02`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/ec1ab0289481916436cc1066add3dadb899e361e))
+
+- **deps**: Update softprops/action-gh-release digest to 76df9a0
+  ([`9005999`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/90059992226f8ff2c6154cbc3322f241fe7e919f))
+
+- **deps**: Update softprops/action-gh-release digest to 88b7839
+  ([`2fbc982`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/2fbc9820556bc77226d19691b9c31bfdbc5b2c43))
+
+### Continuous Integration
+
+- Gate releases on the container smoke and keep Home Assistant current
+  ([`fbfaa46`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/fbfaa46081a5360daeeff64f33549e8e95d74340))
+
+### Documentation
+
+- Align Marketplace install steps with Home Assistant 2026.11
+  ([`0421a79`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/0421a79e3a42415da2555c36e70a766ed5f2c87c))
+
+### Features
+
+- Add diagnostics, reconfigure, repairs and a quality scale record
+  ([`6c74e68`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/6c74e688266d8827a6894d830c17ecf826215ffe))
+
+### Testing
+
+- Await HAP writes for hap-python 6 delegate dispatch
+  ([`fb8e2fd`](https://github.com/teh-hippo/ha-homekit-heatercooler/commit/fb8e2fdf119a703194f0ccceb5c103c91c01d658))
+
+
 ## v1.8.0 (2026-11-26)
 
 ### Chores
