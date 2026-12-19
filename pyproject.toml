@@ -60,7 +60,7 @@ pythonpath = ["."]
 branch = true
 
 [tool.coverage.report]
-fail_under = 70
+fail_under = 95
 
 [tool.uv]
 override-dependencies = [
