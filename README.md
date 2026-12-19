@@ -212,7 +212,7 @@ plugin, whose pin in `pyproject.toml` is the single source of truth for the
 version). Coverage must stay at 95% or above. Uses [Conventional Commits](https://www.conventionalcommits.org/).
 
 Staying current is automated: Renovate proposes each new native release, and a
-daily canary runs the container smoke below against Home Assistant's `beta` and
+weekly canary runs the container smoke below against Home Assistant's `beta` and
 `dev` images, so a change that would break the `get_accessory` patch is seen
 before it ships.
 
@@ -230,7 +230,7 @@ HARNESS_DIR=/path/to/ha-test-harness
 
 Use the harness's [HomeKit smoke](https://github.com/teh-hippo/ha-test-harness/tree/master/homekit) to pair, assert the two accessory types, and unpair the disposable bridge. [`tests/harness/hap_write_smoke.py`](tests/harness/hap_write_smoke.py) verifies that a HAP target-mode write reaches Mock Daikin.
 The [HAP harness smoke workflow](.github/workflows/harness-smoke.yml) checks both Core generations on relevant pull requests and pushes to `master`, and runs weekly to catch new patches within the tested native month.
-The legacy image stays at `2026.7.4`. Renovate proposes new stable native months through pull requests so the smoke and pairing checks run before the baseline moves. The same smoke runs daily against the `beta` and `dev` images as a canary for the monkey-patched HomeKit function.
+The legacy image stays at `2026.7.4`. Renovate proposes new stable native months through pull requests so the smoke and pairing checks run before the baseline moves. The same smoke runs weekly against the `beta` and `dev` images as a canary for the monkey-patched HomeKit function.
 
 ### Upgrading an already-paired bridge
 

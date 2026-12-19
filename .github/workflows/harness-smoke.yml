@@ -4,9 +4,9 @@ on:
   # Called from Validate on every pull request and push to master.
   workflow_call:
   schedule:
-    # Daily: catches new patch releases of the pinned native month, and runs
+    # Weekly: catches new patch releases of the pinned native month, and runs
     # the canary against Home Assistant's beta and dev images.
-    - cron: "0 17 * * *"
+    - cron: "0 17 * * 0"
   workflow_dispatch:
 
 permissions:
@@ -185,6 +185,9 @@ jobs:
 
   upgrade:
     name: Already-paired upgrade (${{ matrix.scenario }} on ${{ matrix.label }})
+    # Only our code or the pinned images change these, and Validate already
+    # runs them on every push, so the schedule skips them.
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
