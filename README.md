@@ -72,9 +72,9 @@ For reference, the fan speeds each side offers:
 If the integration is not in the Marketplace catalogue:
 
 1. Open **Settings → Marketplace**
-2. Select **Add from link** and enter `https://github.com/teh-hippo/ha-homekit-heatercooler`
-3. Connect GitHub when prompted
-4. Select **Integration**, then install **HomeKit HeaterCooler Bridge**
+2. Select **Add from link**, enter `https://github.com/teh-hippo/ha-homekit-heatercooler` as the **GitHub link**, then select **Add** (if asked for a **Type**, choose **Integration**)
+3. Sign in to GitHub when prompted (device sign-in), then select **Continue**
+4. Open **HomeKit HeaterCooler Bridge** and select **Install**
 5. Continue into the setup flow that opens after installation
 
 Custom repositories require a GitHub connection.  A first install with a config
