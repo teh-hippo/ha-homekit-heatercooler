@@ -9,8 +9,8 @@ so stamp the candidate's **committed manifest**, not only a release asset.
    `custom_components/homekit_heatercooler/manifest.json` to `1.7.0rc1`.
    Keep this candidate-only version stamp out of the eventual master merge.
 3. Run `bash scripts/check.sh`, commit, and push the candidate branch. The
-   preflight tests both Home Assistant 2026.7.4 with the legacy test plugin and
-   Home Assistant 2026.12.2 with the official `pytest-homeassistant` plugin.
+   preflight tests Home Assistant 2026.7.4 with the legacy test plugin and the
+   current release with the official `pytest-homeassistant` plugin.
 4. Run the **Validate** workflow on that branch and require every check to pass.
 5. Tag that exact checked commit and push the tag. The **Prerelease** workflow
    verifies the manifest version, checks both supported core generations, and

@@ -10,8 +10,8 @@ import voluptuous as vol
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
-from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import config_validation as cv
+from homeassistant.core import CoreState, HomeAssistant, callback
+from homeassistant.helpers import config_validation as cv, issue_registry as ir
 from homeassistant.helpers.dispatcher import dispatcher_send
 from homeassistant.helpers.entityfilter import (
     CONF_EXCLUDE_ENTITIES,
@@ -35,6 +35,7 @@ from .const import (
     DOMAIN,
     FAN_LANE_AUTO,
     FAN_LANE_MANUAL,
+    ISSUE_MISSING_ENTITIES,
     PLATFORMS,
     SIGNAL_PATCH_STATUS_UPDATED,
 )
@@ -272,7 +273,7 @@ def _register_patch_status_refresh(
         )
 
     unsubscribe_started: Callable[[], None] | None = None
-    if not hass.is_running:
+    if hass.state is not CoreState.running:
         unsubscribe_started = hass.bus.async_listen_once(
             EVENT_HOMEASSISTANT_STARTED,
             _handle_status_refresh,
@@ -294,12 +295,31 @@ def _update_patch_status(
 ) -> None:
     """Recompute and publish patch diagnostics."""
     domain_data = _domain_data(hass)
-    domain_data[DATA_PATCH_STATUS] = _build_patch_status(
-        hass,
-        include_entities,
-        exclude_entities,
-    )
+    status = _build_patch_status(hass, include_entities, exclude_entities)
+    domain_data[DATA_PATCH_STATUS] = status
+    _sync_missing_entities_issue(hass, status)
     dispatcher_send(hass, SIGNAL_PATCH_STATUS_UPDATED)
+
+
+def _sync_missing_entities_issue(hass: HomeAssistant, status: dict[str, Any]) -> None:
+    """Raise a repair for selected entities that are not climates, else clear it.
+
+    Waits for startup: entities of slow integrations legitimately appear late,
+    and a repair for those would only be noise.
+    """
+    unusable = sorted([*status["missing_entities"], *status["non_climate_entities"]])
+    if unusable and hass.state is CoreState.running:
+        ir.async_create_issue(
+            hass,
+            DOMAIN,
+            ISSUE_MISSING_ENTITIES,
+            is_fixable=False,
+            severity=ir.IssueSeverity.WARNING,
+            translation_key=ISSUE_MISSING_ENTITIES,
+            translation_placeholders={"entities": ", ".join(unusable)},
+        )
+    elif not unusable:
+        ir.async_delete_issue(hass, DOMAIN, ISSUE_MISSING_ENTITIES)
 
 
 def _build_patch_status(

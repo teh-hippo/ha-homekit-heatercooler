@@ -105,7 +105,7 @@ No `configuration.yaml` changes are required.
 6. Optionally set **Fan entity overrides** for any entity whose fan lives on its own `fan` entity (see below)
 7. Save
 
-You can change these later from **Settings → Devices & Services → HomeKit HeaterCooler Bridge → Configure**.
+You can change these later from **Settings → Devices & Services → HomeKit HeaterCooler Bridge → Configure**, or replace the whole selection with **⋮ → Reconfigure**.
 
 To confirm the override is active, open the integration device page and check the **Patched entities** diagnostic sensor.
 
@@ -143,6 +143,46 @@ particular entity, on Home Assistant 2026.8 or later:
 Check the table above first. Core cannot represent `Mid`, the auto-referenced lane,
 or custom fan and swing names, so units relying on those lose them.
 
+### YAML
+
+The same settings work without the UI, and both sources are merged:
+
+```yaml
+homekit_heatercooler:
+  include_entities:
+    - climate.living_room
+    - climate.bedroom
+  exclude_entities: []
+  fan_lane: auto
+  fan_entities:
+    climate.living_room: fan.living_room_ventilation
+```
+
+### Data updates
+
+Nothing is polled. Each accessory follows its climate entity's state changes, and HomeKit writes go straight to the climate (or linked fan) services. The diagnostic sensor refreshes when a selected entity changes state or the configuration does.
+
+### Known limitations
+
+- Entities with a target humidity setpoint lose it on the HeaterCooler tile, which cannot carry one. The reported humidity still appears as a linked sensor.
+- The separate fan tile and its HomeKit auto toggle belong to core's accessory; see the table above.
+- Only one configuration entry is allowed. Use **Include entities** for every climate you want.
+- Marketplace and HACS updates need a Home Assistant restart.
+- Apple Home decides how the tile looks. This integration controls what the accessory reports, not how the Home app draws it.
+
+### Troubleshooting
+
+- **A climate still shows as a Thermostat.** Open the **Patched entities** sensor on the integration's device page. Your entity is listed under `patched_entities` when it is routed here, `unsupported_entities` when it has no fan or swing modes and no fan override, and `missing_entities` or `non_climate_entities` when the ID is wrong. A repair is raised for the last two once Home Assistant has started.
+- **`routing_mode` is `inactive`.** The HomeKit function this integration wraps changed shape in your Home Assistant version, so it left HomeKit untouched and logged a warning. Please [open an issue](https://github.com/teh-hippo/ha-homekit-heatercooler/issues) with the version and the downloaded diagnostics.
+- **The tile did not change in Apple Home.** Reload the **HomeKit Bridge** entry or restart Home Assistant, then give Apple Home a moment to refetch the accessory.
+- **Reporting a problem.** Download diagnostics from the integration's device page and enable debug logging for `custom_components.homekit_heatercooler`.
+
+### Removing the integration
+
+1. Delete **HomeKit HeaterCooler Bridge** under **Settings → Devices & Services**, and remove any `homekit_heatercooler:` YAML.
+2. Reload the **HomeKit Bridge** entry or restart Home Assistant. Your climates go back to core's accessory choice.
+3. Uninstall it from **Settings → Marketplace** (or HACS) if you no longer want the files.
+
 ## How this patch works
 
 - You select one or more `climate` entities in this integration.
@@ -165,10 +205,16 @@ The diagnostic sensor reports the active route and whether the running core has 
 bash scripts/check.sh
 ```
 
-Requires [uv](https://docs.astral.sh/uv/). The test matrix runs the legacy
-Home Assistant 2026.7.4 leg with
-`pytest-homeassistant-custom-component`, and the native Home Assistant 2026.12.2
-leg with the official `pytest-homeassistant` plugin. Uses [Conventional Commits](https://www.conventionalcommits.org/).
+Requires [uv](https://docs.astral.sh/uv/). The test matrix runs a legacy leg
+(Home Assistant 2026.7.4, `pytest-homeassistant-custom-component`) and a native
+leg on the current Home Assistant release (the official `pytest-homeassistant`
+plugin, whose pin in `pyproject.toml` is the single source of truth for the
+version). Coverage must stay at 95% or above. Uses [Conventional Commits](https://www.conventionalcommits.org/).
+
+Staying current is automated: Renovate proposes each new native release, and a
+daily canary runs the container smoke below against Home Assistant's `beta` and
+`dev` images, so a change that would break the `get_accessory` patch is seen
+before it ships.
 
 ### Hardware-free end-to-end smoke
 
@@ -184,7 +230,7 @@ HARNESS_DIR=/path/to/ha-test-harness
 
 Use the harness's [HomeKit smoke](https://github.com/teh-hippo/ha-test-harness/tree/master/homekit) to pair, assert the two accessory types, and unpair the disposable bridge. [`tests/harness/hap_write_smoke.py`](tests/harness/hap_write_smoke.py) verifies that a HAP target-mode write reaches Mock Daikin.
 The [HAP harness smoke workflow](.github/workflows/harness-smoke.yml) checks both Core generations on relevant pull requests and pushes to `master`, and runs weekly to catch new patches within the tested native month.
-The legacy image stays at `2026.7.4`. Renovate proposes new stable native months through pull requests so the smoke and pairing checks run before the baseline moves.
+The legacy image stays at `2026.7.4`. Renovate proposes new stable native months through pull requests so the smoke and pairing checks run before the baseline moves. The same smoke runs daily against the `beta` and `dev` images as a canary for the monkey-patched HomeKit function.
 
 ### Upgrading an already-paired bridge
 
