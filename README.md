@@ -167,7 +167,7 @@ bash scripts/check.sh
 
 Requires [uv](https://docs.astral.sh/uv/). The test matrix runs the legacy
 Home Assistant 2026.7.4 leg with
-`pytest-homeassistant-custom-component`, and the native Home Assistant 2026.11.3
+`pytest-homeassistant-custom-component`, and the native Home Assistant 2026.12.2
 leg with the official `pytest-homeassistant` plugin. Uses [Conventional Commits](https://www.conventionalcommits.org/).
 
 ### Hardware-free end-to-end smoke
