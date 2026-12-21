@@ -11,6 +11,7 @@ logger:
   logs:
     custom_components.homekit_heatercooler: debug
     homeassistant.components.homekit: info
+    pyhap: debug
 
 mock_climate:
 
